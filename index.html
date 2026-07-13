@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tbilisi Palace — Reservations</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header>
+            <div class="logo">
+                <div class="logo-mark">T</div>
+                <div class="logo-text">
+                    <h1>Tbilisi Palace</h1>
+                    <span>Reservations Desk</span>
+                </div>
+            </div>
+            <nav aria-label="Primary">
+            <ul>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#reserve">Reserve</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">Est. 1978 — Rustaveli Aven.</p>
+            <h1>A quiet room, a brass key,<br>a night well spent.</h1>
+            <p>Pick a room from the rack below, tell us how many nights, and we'll have the key waiting at the desk.</p>
+        </section>
+
+        <section id="rooms">
+            <div class="section-head">
+                <h2>Room Rack</h2>
+                <span class="tag">05 KEYS AVAILABLE</span>
+            </div>
+
+            <form id="roomForm">
+                <div class="room-grid" id="roomGrid">
+
+                    <label class="key-tag" data-price="120" data-room="Courtyard Single — 101">
+                        <input type="radio" name="room" value="101">
+                        <p class="room-code">KEY N 101</p>
+                        <h3>Courtyard Single</h3>
+                        <p class="room-type">Standard · 1 guest</p>
+                        <p class="room-price">$120 <span>/ night</span></p>
+                        <span class="status-pill status-available">Available</span>
+                    </label>
+
+                    <label class="key-tag" data-price="165" data-room="Garden Double — 204">
+                        <input type="radio" name="room" value="204">
+                        <p class="room-code">KEY N 204</p>
+                        <h3>Garden Double</h3>
+                        <p class="room-type">Deluxe · 2 guests</p>
+                        <p class="room-price">$165 <span>/ night</span></p>
+                        <span class="status-pill status-available">Available</span>
+                    </label>
+
+                    <label class="key-tag unavailable" data-price="210" data-room="Library Suite — 305">
+                        <input type="radio" name="room" value="305" disabled>
+                        <p class="room-code">KEY N 305</p>
+                        <h3>Library Suite</h3>
+                        <p class="room-type">Suite · 2 guests</p>
+                        <p class="room-price">$210 <span>/ night</span></p>
+                        <span class="status-pill status-booked">Booked</span>
+                    </label>
+
+                    <label class="key-tag" data-price="95" data-room="Attic Nook — 402">
+                        <input type="radio" name="room" value="402">
+                        <p class="room-code">KEY N 402</p>
+                        <h3>Attic Nook</h3>
+                        <p class="room-type">Compact · 1 guest</p>
+                        <p class="room-price">$95 <span>/ night</span></p>
+                        <span class="status-pill status-available">Available</span>
+                    </label>
+
+                    <label class="key-tag" data-price="260" data-room="Rooftop Terrace — 501">
+                        <input type="radio" name="room" value="501">
+                        <p class="room-code">KEY N 501</p>
+                        <h3>Rooftop Terrace</h3>
+                        <p class="room-type">Suite · 3 guests</p>
+                        <p class="room-price">$260 <span>/ night</span></p>
+                        <span class="status-pill status-available">Available</span>
+                    </label>
+
+                    <label class="key-tag unavailable" data-price="140" data-room="Corner Twin — 208">
+                        <input type="radio" name="room" value="208" disabled>
+                        <p class="room-code">KEY N 208</p>
+                        <h3>Corner Twin</h3>
+                        <p class="room-type">Standard · 2 guests</p>
+                        <p class="room-price">$140 <span>/ night</span></p>
+                        <span class="status-pill status-booked">Booked</span>
+                    </label>
+                
+                </div>
+            </form>
+        </section>
+
+        <section id="reserve">
+            <div class="section-head">
+                <h2>Reservation</h2>
+                <span class="tag">FILL &amp; SUBMIT</span>
+            </div>
+
+            <div class="slip">
+                <form id="bookingForm">
+                    <div>
+                        <label for="guestName">Guest name</label>
+                        <input type="text" id="guestName" name="guestName" placeholder="Full name" required>
+                    </div>
+                    <div>
+                        <label for="nights">Number of nights</label>
+                        <input type="number" id="nights" name="nights" min="1" max="30" value="1" required>
+                    </div>
+                    <p id="pickHint" class="pick-hint">Choose a key from the rack above to continue.</p>
+                    <button type="submit" id="bookBtn" disabled>Reserve this room</button>
+                </form>
+
+                <div class="summary">
+                    <dl>
+                        <dt>Selected room</dt>
+                        <dd id="sumRoom">—</dd>
+                        <dt>Nights</dt>
+                        <dd id="sumNights">—</dd>
+                        <dt>Rate</dt>
+                        <dd id="sumRate">—</dd>
+                        <dt class="total">Total due</dt>
+                        <dd id="sumTotal">—</dd>
+                    </dl>
+                    <p id="bookingStatus"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-head">
+                <h2>About the House</h2>
+                <span class="tag">EST. 1978</span>
+            </div>
+            <p>The Aldergate has kept its brass keys and quiet corridors since 1928. Five floors, thirty rooms, one front desk that never really closes.</p>
+        </section>
+
+        <footer id="contact">
+            <p>&copy; 2026 The Tbilisi Hotel Group Co. - <span class="mono">Rustaveli Avenue 12</span></p>
+        </footer>
+
+    </body>
+</html>
